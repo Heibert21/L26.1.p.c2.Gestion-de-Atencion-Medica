@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión Médico</title>
+  <link rel="icon" href="data:,">
+</head>
+
+<body>
+  <section id="body">
+    <h2>Gestión de atención médica</h2>
+    <button id="medico_btAgregarPaciente">Agregar Paciente</button>
+    <br><br>
+    <div>Total recaudado: $ <span id="medico_lblMontoTotal">0</span></div>
+    <div>Total de pacientes atendidos: <span id="medico_lblCntPacientes">0</span></div>
+    <div>Porcentaje de procedimientos: <span id="medico_lblPorcProcedimiento">0</span>%</div>
+    <div>Porcentaje de consultas: <span id="medico_lblPorcConsulta">0</span>%</div>
+    <div>Porcentaje de controles: <span id="medico_lblPorcControl">0</span>%</div>
+    <div>Porcentaje de pacientes con descuento: <span id="medico_lblPorcDescuento">0</span>%</div>
+  </section>
+  <br>
+
+  <section id="paciente" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+    <h5>Procesar Paciente</h5>
+    <div>
+      <label>Nombre:
+        <input type="text" id="paciente_inNombre" placeholder="Nombre">
+      </label>
+    </div>
+    <div>
+      <label>Apellido:
+        <input type="text" id="paciente_inApellido" placeholder="Apellido">
+      </label>
+    </div>
+    <div>
+      <label>Cédula:
+        <input type="text" id="paciente_inCedula" placeholder="1111">
+      </label>
+    </div>
+    <div>
+      <label>Sexo:</label>
+      <select id="paciente_inSexo">
+        <option value="">Sexo</option>
+        <option value="M">Masculino</option>
+        <option value="F">Femenino</option>
+      </select>
+    </div>
+    <br>
+    <div>
+      <label>Fecha de Nacimiento:
+        <input type="date" id="paciente_inFechaNacimiento">
+      </label>
+    </div>
+    <br>
+    <div>
+      <label>Tipo de atención:
+        <select id="paciente_inTipoAtencion">
+          <option value="1">Procedimiento </option>
+          <option value="2">Consulta </option>
+          <option value="3">Control </option>
+        </select>
+      </label>
+    </div>
+    <br>
+    <button id="paciente_btCancelar">Cancelar</button>
+    <button id="paciente_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import Cl_vMedico from "./dist/views/Cl_vMedico.js";
+    import Cl_vPaciente from "./dist/views/Cl_vPaciente.js";
+    import Cl_cPaciente from "./dist/controllers/Cl_cPaciente.js";
+    import Cl_cMedico from "./dist/controllers/Cl_cMedico.js";
+
+    const vistaMedico = new Cl_vMedico();
+    const vistaPaciente = new Cl_vPaciente();
+
+    const controladorPaciente = new Cl_cPaciente(vistaPaciente);
+    new Cl_cMedico(vistaMedico, controladorPaciente);
+  </script>
+</body>
+
+</html>
