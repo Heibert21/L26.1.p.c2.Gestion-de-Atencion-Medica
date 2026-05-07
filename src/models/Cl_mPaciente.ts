@@ -3,34 +3,55 @@ import Cl_mPersona from "./Cl_mPersona.js";
 export default class Cl_mPaciente extends Cl_mPersona {
     private _tipoAtencion: number;
 
-    constructor({nombre,apellido,cedula,sexo,fechaNacimiento,tipoAtencion} : {
+    constructor({
+    nombre,
+    apellido,
+    cedula,
+    sexo,fechaNacimiento
+    ,tipoAtencion
+    }:{
     nombre: string;
     apellido: string;
-    cedula: string;
-    sexo: string;
+    cedula: number;
+    sexo: "M" | "F";
     fechaNacimiento: string;
     tipoAtencion: number;
     }) {
-    super({ nombre, apellido, cedula: Number(cedula), sexo, fechaNacimiento });
+    super({ 
+    nombre,
+    apellido,
+    cedula,
+    sexo,
+    fechaNacimiento 
+    });
     this._tipoAtencion = tipoAtencion;
     }
-    get tipoAtencion() { return this._tipoAtencion; }
-    set tipoAtencion(v) { this._tipoAtencion = v; }
+    
+    set tipoAtencion(value: number) {
+    this._tipoAtencion = value;
+    }
+    get tipoAtencion(): number {
+    return this._tipoAtencion;
+    }
     
     costoBase(): number {
-    if (this._tipoAtencion === 1) return 30; // Procedimiento
-    if (this._tipoAtencion === 2) return 10; // Consulta
-    if (this._tipoAtencion === 3) return 0;  // Control
+    if (this.tipoAtencion === 1) return 30; // Procedimiento
+    if (this.tipoAtencion === 2) return 10; // Consulta
+    if (this.tipoAtencion === 3) return 0;  // Control
     return 0;
     }
-    tieneDescuento(): boolean {
-    return this.sexo === 'F' && this.edad >= 25 && this.edad <= 50;
+    esMujerJoven(): boolean {
+        return this.sexo === 'F' && this.edad >= 25 && this.edad <= 50;
     }
+
+    montoDescuento(): number {
+        if (this.esMujerJoven()) {
+            return this.costoBase() * 0.40;
+        }
+        return 0;
+    }
+    
     costoFinal(): number {
-    let costo = this.costoBase();
-    if (this.tieneDescuento()) {
-        costo = costo * 0.60;
-    }
-    return costo;
+        return this.costoBase() - this.montoDescuento();
     }
 }

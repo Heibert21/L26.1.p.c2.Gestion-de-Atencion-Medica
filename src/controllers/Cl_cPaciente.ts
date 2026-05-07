@@ -32,8 +32,8 @@ export default class Cl_cPaciente {
     const paciente = new Cl_mPaciente({
       nombre: this.vista.nombre,
       apellido: this.vista.apellido,
-      cedula: this.vista.cedula.toString(),
-      sexo: this.vista.sexo,
+      cedula: this.vista.cedula,
+      sexo: this.vista.sexo as "M" | "F",
       fechaNacimiento: this.vista.fechaNacimiento,
       tipoAtencion: this.vista.tipoAtencion
     });
